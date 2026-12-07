@@ -43,6 +43,7 @@ The model's grid shows which combinations of InstaHelp order growth and loss-per
 | `sim/simulate.py` | Micro-market simulation: helpers needed for a 10- vs 25-minute promise, and the utilization left |
 | `sim/results.csv`, `sim/utilization_chart.png` | Simulation output |
 | `sim/README.md` | How the simulation works and its limits |
+| `analysis/experience_curve.py` | Cost-curve fit, the NOV needed for breakeven, chart and results |
 
 The workbook's five tabs:
 - **Data:** the reported figures, with arithmetic checks.
@@ -57,6 +58,16 @@ The workbook's five tabs:
 - **The fully loaded cost per order (NOV + loss) is about ₹393** in Q2 FY27, against ₹114 paid by the customer.
 - **The core business is seasonal:** Q1 and Q3 are strong, Q2 and Q4 are weak. Projections therefore use year-on-year growth on the same quarter. Q3 FY28 is a seasonal peak, and Q4 FY28 is harder.
 - **Management puts InstaHelp's standalone breakeven "as far out as FY31".** The Q3 FY28 target relies on the rest of the business absorbing InstaHelp's loss.
+
+## Cost curve (deeper analysis)
+`analysis/experience_curve.py` fits InstaHelp's fully loaded cost per order (NOV + loss per order) against cumulative orders on a log-log scale.
+
+- **Cost falls about 12–15% per doubling of cumulative orders.** R² is 0.68 on the four post-launch quarters and 0.96 on all six.
+- **All the improvement came from cost.** Since Q4 FY26, cost per order fell ₹204; lower prices gave back ₹36 of it.
+- **At today's ₹114 NOV, InstaHelp still loses ₹218–517 Cr in Q3 FY28.** That is worse than Q2 FY27, because scale keeps adding loss-making orders.
+- **Price, not scale, decides breakeven.** Consolidated breakeven needs NOV of about **₹220–270** (2–2.4× today), and that range barely moves across 15–35% quarterly order growth. A price rise that slows growth therefore doesn't change the answer.
+
+This uses six quarters of data, so treat it as indicative. Results by scenario are in `analysis/experience_curve_results.csv`.
 
 ## Simulation in one line
 With 1.5-hour jobs (CEO, Q2 FY27 call), demand bunched into peak hours keeps helper utilization at or below 50% under a 10-minute promise, even at 160 orders a day per micro-market. A 25-minute promise adds 6–12 points. See `sim/README.md` for the assumptions.

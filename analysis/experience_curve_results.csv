@@ -1,0 +1,7 @@
+fit,cost_drop_per_doubling,r2,order_growth_qoq,q3fy28_orders_000,q3fy28_cost_per_order,max_loss_per_order,nov_needed,nov_rise_per_quarter,loss_per_order_at_nov_114,instahelp_loss_cr_at_nov_114
+All 6 quarters,0.155,0.96,0.15,12525,288,67,221,0.141,174,218
+All 6 quarters,0.155,0.96,0.25,19003,273,44,229,0.149,159,302
+All 6 quarters,0.155,0.96,0.35,27922,258,30,228,0.149,144,403
+Last 4 quarters (after launch),0.121,0.68,0.15,12525,325,67,258,0.177,211,264
+Last 4 quarters (after launch),0.121,0.68,0.25,19003,312,44,268,0.186,198,376
+Last 4 quarters (after launch),0.121,0.68,0.35,27922,299,30,269,0.187,185,517
