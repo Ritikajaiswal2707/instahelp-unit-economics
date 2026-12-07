@@ -2,7 +2,7 @@
 
 This is an independent "what has to be true" test of Urban Company's target. It uses the company's reported filings, an Excel model and a small queueing simulation. I am not affiliated with Urban Company.
 
-**Deck:** [Can InstaHelp Get Urban Company to Breakeven by Q3 FY28?](https://claude.ai/artifact/ULj8uanQeoAJ6KcEFWygYX)
+**Deck (PDF):** [Can InstaHelp Get Urban Company to Breakeven by Q3 FY28?](https://drive.google.com/file/d/1V4-jkOTnXbycY6AVRnHgr3G3TmbWXxCc/view?usp=sharing)
 
 ## The question
 Urban Company targets consolidated Adjusted EBITDA breakeven by Q3 FY28 (the December 2027 quarter). In Q2 FY27:
