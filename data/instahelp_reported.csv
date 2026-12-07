@@ -1,0 +1,13 @@
+metric,unit,Q1 FY26,Q2 FY26,Q3 FY26,Q4 FY26,Q1 FY27,Q2 FY27
+instahelp_fulfilled_orders,thousand,72,582,1607,2670,3823,6227
+instahelp_ntv,Rs Cr,1,10,28,40,53,71
+instahelp_revenue,Rs Cr,0.2,1.4,6.8,8.9,11,21
+instahelp_net_order_value,Rs,122,170,172,150,138,114
+instahelp_adj_ebitda,Rs Cr,-10,-44,-61,-119,-132,-174
+instahelp_adj_ebitda_per_order,Rs,-1374,-760,-381,-447,-346,-279
+ics_ex_instahelp_ntv,Rs Cr,816,762,781,808,1056,963
+ics_ex_instahelp_adj_ebitda,Rs Cr,43,18,44,26,73,34
+international_adj_ebitda,Rs Cr,-3,0,4,4,3,5
+native_adj_ebitda,Rs Cr,-9,-9,-4,-9,-9,-9
+consolidated_adj_ebitda,Rs Cr,21,-35,-17,-98,-65,-144
+consolidated_ntv,Rs Cr,1031,1030,1081,1148,1465,1432
