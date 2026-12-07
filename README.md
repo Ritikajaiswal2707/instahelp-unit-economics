@@ -38,19 +38,20 @@ The model's grid shows which combinations of InstaHelp order growth and loss-per
 | Path | What it is |
 |---|---|
 | `data/instahelp_reported.csv` | Six quarters of reported figures, Q1 FY26 to Q2 FY27 |
-| `model/InstaHelp_Breakeven_Model.xlsx` | The model, with five tabs (listed below) |
+| `model/InstaHelp_Breakeven_Model.xlsx` | The model, with six tabs (listed below) |
 | `model/build_model.py` | Rebuilds the workbook from the data |
 | `sim/simulate.py` | Micro-market simulation: helpers needed for a 10- vs 25-minute promise, and the utilization left |
 | `sim/results.csv`, `sim/utilization_chart.png` | Simulation output |
 | `sim/README.md` | How the simulation works and its limits |
 | `analysis/experience_curve.py` | Cost-curve fit, the NOV needed for breakeven, chart and results |
 
-The workbook's five tabs:
+The workbook's six tabs:
 - **Data:** the reported figures, with arithmetic checks.
 - **Mgmt_Targets:** what management said on the earnings call.
 - **Bridge:** projections to Q3 and Q4 FY28, with the FY31 glidepath check and the breakeven grid.
 - **Sensitivity:** per-order P&L.
 - **Sim_Results:** the simulation output.
+- **Cost_Curve:** the order value needed for breakeven, from the cost-curve fit.
 
 ## Key findings from the filings
 - **Loss per order is falling, but total burn is rising.** Loss per order fell from ₹447 to ₹346 to ₹279 over three quarters, while the total loss grew from ₹119 Cr to ₹132 Cr to ₹174 Cr as orders grew 2.3x.

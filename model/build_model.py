@@ -53,6 +53,7 @@ lines = [
     ("3. Bridge: projects each segment to Q3/Q4 FY28 (core YoY for seasonality, InstaHelp QoQ), solves the max InstaHelp loss per order for breakeven, and checks it against a straight-line path to FY31.", BLACK),
     ("4. Sensitivity: InstaHelp per-order P&L and a 2-way grid (NOV x paid idle time %).", BLACK),
     ("5. Sim_Results: helpers and utilization per micro-market from the Python simulation (sim/simulate.py).", BLACK),
+    ("6. Cost_Curve: order value needed for breakeven from the cost-curve fit (analysis/experience_curve.py).", BLACK),
     ("", BLACK),
     ("Colour legend", BOLD),
     ("Blue text = hard-coded input (reported figure or your assumption). Black = formula. Green = link to another tab.", BLACK),
@@ -363,6 +364,22 @@ with open(os.path.join(HERE, "..", "sim", "results.csv")) as f:
             if k in ("on_time_share", "utilization"): c.number_format = '0%'
             if k == "idle_hours_per_busy_hour": c.number_format = '0.00'
 sr["A24"] = "Use 'Idle hrs per busy hr' as Sensitivity > Paid idle time % (e.g. 0.75 = 75%) if you assume idle time is paid."; sr["A24"].font = NOTE
+
+# ---------------- Cost_Curve ----------------
+cc = wb.create_sheet("Cost_Curve")
+setw(cc, [30, 12, 12, 14, 14, 14, 14, 14, 16, 16])
+cc["A1"] = "Cost curve: order value (NOV) needed for Q3 FY28 breakeven (from analysis/experience_curve.py)"; cc["A1"].font = TITLE
+cc["A2"] = "Fully loaded cost per order = NOV + loss per order, fitted log-log on cumulative orders. Indicative: six quarters of data. Ex-InstaHelp profit Rs 84 Cr from the Bridge base case."; cc["A2"].font = NOTE
+hdr(cc, 4, ["Fit", "Cost drop per doubling", "R2", "Orders QoQ", "Q3 FY28 orders ('000)", "Q3 FY28 cost/order (Rs)", "Max loss/order (Rs)", "NOV needed (Rs)", "Loss/order at Rs 114", "InstaHelp loss at Rs 114 (Rs Cr)"])
+with open(os.path.join(HERE, "..", "analysis", "experience_curve_results.csv")) as f:
+    for i, row in enumerate(_csv.DictReader(f)):
+        vals = [row["fit"], float(row["cost_drop_per_doubling"]), float(row["r2"]), float(row["order_growth_qoq"]), int(row["q3fy28_orders_000"]),
+                int(row["q3fy28_cost_per_order"]), int(row["max_loss_per_order"]), int(row["nov_needed"]), int(row["loss_per_order_at_nov_114"]), int(row["instahelp_loss_cr_at_nov_114"])]
+        fmts = [None, '0.0%', '0.00', '0%', CR, RS, RS, RS, RS, CR]
+        for j, (v, fm) in enumerate(zip(vals, fmts)):
+            c = cc.cell(row=5 + i, column=1 + j, value=v); c.font = BLUE; c.border = BOX
+            if fm: c.number_format = fm
+cc["A12"] = "Read: across both fits and 15-35% order growth, breakeven needs NOV of about Rs 220-270, vs Rs 114 in Q2 FY27."; cc["A12"].font = NOTE
 
 for wsx in wb.worksheets:
     wsx.sheet_view.showGridLines = False
